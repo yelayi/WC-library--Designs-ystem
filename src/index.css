@@ -1,0 +1,689 @@
+@import "tailwindcss";
+@import "./design-system/styles.css";
+@source "./**/*.{ts,tsx,html}";
+@source "../../../../iom-smartdoc/Docker-iom-smartdoc/Docker/files/src/**/*.{ts,tsx,html}";
+
+@variant dark (.dark &, &.dark);
+
+@theme {
+  --dark-mode: selector;
+  --font-sans: "Inter", sans-serif;
+
+  /* Brand Colors */
+  --color-brand-white: #ffffff;
+  --color-brand-light: #f4f4f4;
+  --color-brand-lightest: #f5f7fa;
+  --color-brand-darkest: #1f1f1f;
+  --color-brand-secondary: #fcfceb;
+  --color-brand-bright: #57b5ab;
+  --color-brand-medium: #717c26;
+  --color-brand-dark: var(--color-primary);
+  --color-brand-hover-green: var(--color-secondary);
+  --color-brand-black: #0a0a0a;
+  --color-brand-card-dark: #111111;
+  --color-brand-surface-dark: #050505;
+  --color-brand-light-green: #b5bf50;
+
+  /* Neutral dark tones (overridable per tenant) */
+  --color-brand-text: #161616;
+  --color-brand-border-dark: #262626;
+  --color-brand-hover-dark: #1a1a1a;
+  --color-brand-border-gray: #333333;
+  --color-brand-secondary-dark: #393939;
+  --color-brand-secondary-hover-dark: #4c4c4c;
+  --color-brand-secondary-medium-dark: #444444;
+
+  /* Action Colours  */
+
+  /* Dynamically Injected JSON Theme Variables */
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-secondary: var(--color-secondary);
+  --color-success: var(--color-status-success);
+  --color-warning: var(--color-status-warning);
+  --color-danger: var(--color-status-error);
+  --color-info: var(--color-status-info);
+  --color-accent: var(--color-accent);
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-border: var(--color-border);
+  --color-hover: var(--color-hover);
+
+  /* Animations */
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-slide-in-right: slide-in-right 0.4s ease-out forwards;
+  --animate-scale-out: scale-out 0.3s ease-in forwards;
+  --animate-menu-stagger: menu-stagger 0.3s ease-out forwards;
+
+  @keyframes slide-in-right {
+    0% {
+      transform: translateX(20px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-out {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+  }
+
+  @keyframes menu-stagger {
+    0% {
+      transform: translateX(-10px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* Skeleton Mode */
+.skeleton-active h1,
+.skeleton-active h2,
+.skeleton-active h3,
+.skeleton-active h4,
+.skeleton-active h5,
+.skeleton-active h6,
+.skeleton-active p,
+.skeleton-active span,
+.skeleton-active label,
+.skeleton-active div:not(:has(*)),
+.skeleton-active ul,
+.skeleton-active li,
+.skeleton-active td,
+.skeleton-active th,
+.skeleton-active a,
+.skeleton-active button,
+.skeleton-active label,
+.skeleton-active input,
+.skeleton-active select,
+.skeleton-active textarea {
+  position: relative;
+  color: transparent !important;
+  background-color: rgba(75, 85, 99, 0.12) !important;
+  border-color: transparent !important;
+  overflow: hidden;
+}
+
+.skeleton-active h1::before,
+.skeleton-active h2::before,
+.skeleton-active h3::before,
+.skeleton-active h4::before,
+.skeleton-active h5::before,
+.skeleton-active h6::before,
+.skeleton-active p::before,
+.skeleton-active span::before,
+.skeleton-active label::before,
+.skeleton-active div:not(:has(*))::before,
+.skeleton-active ul::before,
+.skeleton-active li::before,
+.skeleton-active td::before,
+.skeleton-active th::before,
+.skeleton-active a::before,
+.skeleton-active button::before,
+.skeleton-active label::before,
+.skeleton-active input::before,
+.skeleton-active select::before,
+.skeleton-active textarea::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 30%;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(156, 163, 175, 0.35) 35%,
+    rgba(156, 163, 175, 0.65) 50%,
+    rgba(156, 163, 175, 0.35) 65%,
+    transparent 100%
+  );
+  animation: skeleton-wave 1.6s infinite ease-in-out;
+}
+
+.skeleton-active input,
+.skeleton-active select,
+.skeleton-active textarea,
+.skeleton-active .date-range-trigger {
+  color: transparent !important;
+  border-color: transparent !important;
+  background: linear-gradient(
+    90deg,
+    rgba(75, 85, 99, 0.12) 25%,
+    rgba(156, 163, 175, 0.35) 50%,
+    rgba(75, 85, 99, 0.12) 75%
+  ) !important;
+  background-size: 400% 100% !important;
+  animation: skeleton-bg-wave 1.6s infinite ease-in-out !important;
+  pointer-events: none;
+}
+
+@keyframes skeleton-bg-wave {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.skeleton-active img,
+.skeleton-active svg {
+  visibility: hidden;
+}
+
+.skeleton-active .skeleton-icon {
+  position: relative;
+  background-color: rgba(75, 85, 99, 0.12) !important;
+  overflow: hidden;
+}
+
+.skeleton-active .skeleton-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 30%;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(156, 163, 175, 0.35) 35%,
+    rgba(156, 163, 175, 0.65) 50%,
+    rgba(156, 163, 175, 0.35) 65%,
+    transparent 100%
+  );
+  animation: skeleton-wave 1.6s infinite ease-in-out;
+}
+
+.skeleton-active label {
+  display: inline-block;
+  width: fit-content;
+  min-width: 4rem;
+  height: 1em;
+  line-height: 1;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+
+.skeleton-active input,
+.skeleton-active select,
+.skeleton-active textarea {
+  caret-color: transparent;
+}
+
+.skeleton-active input::placeholder,
+.skeleton-active textarea::placeholder {
+  color: transparent !important;
+}
+
+.skeleton-active .skeleton-ignore,
+.skeleton-active .skeleton-ignore * {
+  color: inherit !important;
+  background-color: revert !important;
+  overflow: visible;
+}
+
+.skeleton-active .skeleton-ignore::before,
+.skeleton-active .skeleton-ignore *::before {
+  content: none !important;
+  animation: none !important;
+}
+
+@keyframes skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================================
+   FORCED RESPONSIVE LAYOUT CSS — Dev Mode Safety Net
+   ============================================================
+   @apply with responsive variants inside @layer does NOT work
+   in Tailwind v4 dev mode. Instead, we write the raw @media
+   blocks directly — Tailwind passes them through unchanged and
+   they are always present in the CSS output from first byte.
+   
+   These rules replicate exactly what Tailwind would generate for
+   xl:grid-cols-*, xl:col-span-*, lg:grid-cols-*, md:grid-cols-*,
+   sm:grid-cols-*, and matching col-span classes.
+   ============================================================ */
+
+/* sm: breakpoint ≥ 640px */
+@media (min-width: 40rem) {
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sm\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .sm\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+}
+
+/* md: breakpoint ≥ 768px */
+@media (min-width: 48rem) {
+  .md\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .md\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .md\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .md\:hidden {
+    display: none;
+  }
+
+  .md\:block {
+    display: block;
+  }
+
+  .md\:flex {
+    display: flex;
+  }
+}
+
+/* lg: breakpoint ≥ 1024px */
+@media (min-width: 64rem) {
+  .lg\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lg\:col-span-1 {
+    grid-column: span 1 / span 1;
+  }
+
+  .lg\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:p-12 {
+    padding: 3rem;
+  }
+
+  .lg\:hidden {
+    display: none;
+  }
+
+  .lg\:block {
+    display: block;
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+
+  .lg\:flex-col {
+    flex-direction: column;
+  }
+
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .lg\:items-center {
+    align-items: center;
+  }
+}
+
+/* xl: breakpoint ≥ 1280px */
+@media (min-width: 80rem) {
+  .xl\:grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .xl\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xl\:flex {
+    display: flex;
+  }
+  .xl\:flex-col {
+    flex-direction: column;
+  }
+  .xl\:flex-row {
+    flex-direction: row;
+  }
+  .xl\:hidden {
+    display: none;
+  }
+  .xl\:block {
+    display: block;
+  }
+  .xl\:p-12 {
+    padding: 3rem;
+  }
+  .xl\:items-center {
+    align-items: center;
+  }
+}
+
+/* Custom Utility to hide scrollbars while keeping element scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  width: 0px !important;
+  height: 0px !important;
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
+/* ============================================================
+   React Datepicker Tweaks
+   ============================================================ */
+.react-datepicker-wrapper,
+.react-datepicker__input-container {
+  width: 100% !important;
+  display: block !important;
+}
+
+.react-datepicker__calendar-icon,
+input::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+.react-datepicker-popper {
+  z-index: 999999 !important;
+}
+
+.react-datepicker {
+  font-family: inherit !important;
+  border-radius: 0.25rem !important;
+  border: 1px solid #e5e7eb !important;
+  background-color: #ffffff !important;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden !important;
+}
+
+.react-datepicker__header {
+  background-color: #f9fafb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding-top: 8px !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+}
+
+.react-datepicker__day-name {
+  color: #6b7280 !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+}
+
+.react-datepicker__day {
+  color: #374151 !important;
+  border-radius: 0.2rem !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--in-range {
+  background-color: #474d22 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.react-datepicker__triangle {
+  display: none !important;
+}
+
+/* Dark Mode Overrides */
+.dark .react-datepicker,
+html.dark .react-datepicker,
+body.dark .react-datepicker {
+  background-color: #1a1a1a !important;
+  border-color: #262626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .react-datepicker__header,
+html.dark .react-datepicker__header,
+body.dark .react-datepicker__header {
+  background-color: #111111 !important;
+  border-bottom: 1px solid #262626 !important;
+}
+
+.dark .react-datepicker__current-month,
+.dark .react-datepicker-time__header,
+.dark .react-datepicker-year-header,
+html.dark .react-datepicker__current-month,
+html.dark .react-datepicker-time__header,
+html.dark .react-datepicker-year-header {
+  color: #ffffff !important;
+}
+
+.dark .react-datepicker__day-name,
+html.dark .react-datepicker__day-name {
+  color: #9ca3af !important;
+}
+
+.dark .react-datepicker__day,
+html.dark .react-datepicker__day {
+  color: #e5e7eb !important;
+}
+
+.dark .react-datepicker__day:hover,
+html.dark .react-datepicker__day:hover {
+  background-color: #262626 !important;
+  color: #ffffff !important;
+}
+
+.dark .react-datepicker__day--disabled,
+html.dark .react-datepicker__day--disabled {
+  color: #4b5563 !important;
+}
+
+.dark .react-datepicker__day--selected,
+.dark .react-datepicker__day--keyboard-selected,
+html.dark .react-datepicker__day--selected,
+html.dark .react-datepicker__day--keyboard-selected {
+  background-color: #474d22 !important;
+  color: #ffffff !important;
+}
+
+.dark .react-datepicker__navigation-icon::before,
+html.dark .react-datepicker__navigation-icon::before {
+  border-color: #9ca3af !important;
+}
+
+.dark .react-datepicker__time-container,
+.dark .react-datepicker__time,
+.dark .react-datepicker__time-box,
+html.dark .react-datepicker__time-container,
+html.dark .react-datepicker__time,
+html.dark .react-datepicker__time-box {
+  background-color: #1a1a1a !important;
+  border-color: #262626 !important;
+}
+
+.dark .react-datepicker__time-list-item,
+html.dark .react-datepicker__time-list-item {
+  background-color: #1a1a1a !important;
+  color: #e5e7eb !important;
+}
+
+.dark .react-datepicker__time-list-item:hover,
+html.dark .react-datepicker__time-list-item:hover {
+  background-color: #262626 !important;
+  color: #ffffff !important;
+}
+
+.dark .react-datepicker__time-list-item--selected,
+html.dark .react-datepicker__time-list-item--selected {
+  background-color: #474d22 !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   Autofill Overrides for Custom Input Component
+   ============================================================ */
+.autofill-override:is(
+  :-webkit-autofill,
+  :autofill,
+  :-internal-autofill-previewed
+),
+.autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ):hover,
+.autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ):focus,
+.autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ):active {
+  -webkit-box-shadow: 0 0 0 30px var(--color-brand-white) inset !important;
+  -webkit-text-fill-color: var(--color-brand-text) !important;
+  color: var(--color-brand-text) !important;
+}
+
+.dark
+  .autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ),
+.dark
+  .autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ):hover,
+.dark
+  .autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ):focus,
+.dark
+  .autofill-override:is(
+    :-webkit-autofill,
+    :autofill,
+    :-internal-autofill-previewed
+  ):active {
+  -webkit-box-shadow: 0 0 0 30px var(--color-brand-text) inset !important;
+  -webkit-text-fill-color: #e5e7eb !important;
+  color: #e5e7eb !important;
+}
+
+/* ============================================================
+   Hide Number Input Spin Buttons
+   ============================================================ */
+.no-spin-button::-webkit-inner-spin-button,
+.no-spin-button::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spin-button {
+  -moz-appearance: textfield;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  option {
+    @apply bg-white text-brand-text dark:bg-black dark:text-gray-200;
+  }
+}

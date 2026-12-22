@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cXML payloadID="1234567@20220421180135" timestamp="2022-04-21T18:01:35" xml:lang="en-US">
+	<Header>
+		<From>
+			<Credential domain="NetworkId">
+				<Identity>41421123456789123</Identity>
+			</Credential>
+		</From>
+		<To>
+			<Credential domain="NetworkId">
+				<Identity>41421123456789123</Identity>
+			</Credential>
+		</To>
+		<Sender>
+			<Credential domain="NetworkId">
+				<Identity>41421123456789123</Identity>
+			</Credential>
+			<UserAgent>gate2b</UserAgent>
+		</Sender>
+	</Header>
+	<Request deploymentMode="production" Id="cXMLdata">
+		<InvoiceDetailRequest>
+			<InvoiceDetailRequestHeader invoiceID="1234567" purpose="standard" operation="new" invoiceDate="2022-04-20T00:00:00">
+				<InvoiceDetailHeaderIndicator/>
+				<InvoiceDetailLineIndicator/>
+				<InvoicePartner>
+					<Contact role="from" addressID="123456">
+						<Name xml:lang="de">Dummy from Company AG</Name>
+						<PostalAddress>
+							<Street>StreetName from</Street>
+							<City>CityName from</City>
+							<PostalCode>1234</PostalCode>
+							<Country isoCountryCode="CH">Country</Country>
+						</PostalAddress>
+					</Contact>
+				</InvoicePartner>
+				<InvoicePartner>
+					<Contact role="remitTo">
+						<Name xml:lang="de">remitTo Company AG</Name>
+						<PostalAddress>
+							<Street>remitTo StreetName </Street>
+							<City>remitTo CityName</City>
+							<PostalCode>1234</PostalCode>
+							<Country isoCountryCode="CH">Country</Country>
+						</PostalAddress>
+					</Contact>
+				</InvoicePartner>
+			</InvoiceDetailRequestHeader>
+			<InvoiceDetailOrder>
+				<InvoiceDetailOrderInfo>
+					<OrderIDInfo/>
+				</InvoiceDetailOrderInfo>
+				<InvoiceDetailItem invoiceLineNumber="1" quantity="10.00">
+					<UnitOfMeasure>H87</UnitOfMeasure>
+					<UnitPrice>
+						<Money currency="CHF">1.00</Money>
+					</UnitPrice>
+					<InvoiceDetailItemReference lineNumber="1">
+						<ItemID>
+							<SupplierPartID>123456</SupplierPartID>
+						</ItemID>
+					</InvoiceDetailItemReference>
+				</InvoiceDetailItem>
+			</InvoiceDetailOrder>
+			<InvoiceDetailSummary>
+				<SubtotalAmount>
+					<Money currency="CHF">10.00</Money>
+				</SubtotalAmount>
+				<Tax>
+					<Money currency="CHF">2.00</Money>
+					<Description xml:lang="de">Dummy data</Description>
+				</Tax>
+				<NetAmount>
+					<Money currency="CHF">12.00</Money>
+				</NetAmount>
+			</InvoiceDetailSummary>
+		</InvoiceDetailRequest>
+	</Request>
+</cXML>

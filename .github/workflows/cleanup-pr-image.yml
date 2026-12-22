@@ -1,0 +1,43 @@
+name: Delete PR image
+
+# Removes the pr-<number> image that ci.yml pushed once the PR is closed or merged.
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+      - 'custom_release/**'
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    name: Delete PR image
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      packages: write
+
+    steps:
+      # Only versions tagged pr-<number> are deleted. Untagged versions stay:
+      # older main builds become untagged when :main moves, and deployments
+      # still pin them by digest.
+      - name: Delete pr-${{ github.event.pull_request.number }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          name="${GITHUB_REPOSITORY#*/Docker-}"
+          versions="/orgs/${GITHUB_REPOSITORY_OWNER}/packages/container/${name,,}/versions"
+          ids=$(gh api --paginate "${versions}?per_page=100" \
+            --jq ".[] | select(.metadata.container.tags | index(\"pr-${PR_NUMBER}\")) | .id")
+          if [ -z "$ids" ]; then
+            echo "No image tagged pr-${PR_NUMBER}"
+            exit 0
+          fi
+          for id in $ids; do
+            echo "Deleting version ${id} (pr-${PR_NUMBER})"
+            gh api -X DELETE "${versions}/${id}"
+          done

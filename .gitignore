@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+out.txt
+
+# Module Federation Temp
+.__mf__temp
+.mf
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+

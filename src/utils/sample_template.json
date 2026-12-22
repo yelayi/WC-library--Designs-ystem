@@ -1,0 +1,2107 @@
+{
+  "TEMPLATE": {
+
+    "DeflectionDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "deflection_details",
+            "fields": [
+              {
+                "Deflection": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "deflection",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Deflection": {
+        "type": "json",
+          "path": "deflectionDetails->deflection"
+      }
+    },
+    "Envelope": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "envelope",
+            "fields": [
+              {
+                "EnvelopeType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_type",
+                    "input": "select",
+                    "placeholder": "select_one",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        { "id": 1, "name": "C4", "value": "C4" },
+                        { "id": 2, "name": "C5", "value": "C5" },
+                        { "id": 3, "name": "C6", "value": "C6" },
+                        { "id": 4, "name": "DL", "value": "DL" }
+                      ]
+                    }
+                  }
+                },
+                "EnvelopeWindow": {
+                  "is_optional": true,
+                  "readonly": false,
+                  "templateOptions": {
+                    "label": "envelope_window",
+                    "input": "select",
+                    "placeholder": "select_one",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        { "id": 1, "name": "Left", "value": "Left" },
+                        { "id": 2, "name": "Right", "value": "Right" },
+                        { "id": 3, "name": "Top", "value": "Top" },
+                        { "id": 4, "name": "Bottom", "value": "Bottom" }
+                      ]
+                    }
+                  }
+                },
+                "EnvelopeItemNumber": {
+                  "is_optional": true,
+                  "readonly": false,
+                  "templateOptions": {
+                    "label": "envelope_item_number",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "InsertAdditionalDocuments": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "insert_additional_documents",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "AdditionalInsertsName": {
+                  "is_optional": true,
+                  "show_when": { "field": "InsertAdditionalDocuments", "value": true },
+                  "templateOptions": {
+                    "label": "additional_inserts_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "EnvelopeType": {
+        "type": "json",
+          "path": "envelope->envelopeType"
+      },
+      "EnvelopeWindow": {
+        "type": "json",
+          "path": "envelope->envelopeWindow"
+      },
+      "EnvelopeItemNumber": {
+        "type": "json",
+          "path": "envelope->envelopeItemNumber"
+      },
+      "InsertAdditionalDocuments": {
+        "type": "json",
+          "path": "envelope->insertAdditionalDocuments"
+      },
+      "AdditionalInsertsName": {
+        "type": "json",
+          "path": "envelope->additionalInsertsName"
+      }
+    },
+    "Postage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "postage",
+            "fields": [
+              {
+                "RRN": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "rrn",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "PostageType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "postage_type",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "ShippingRegion": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "shipping_region",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "RRN": {
+        "type": "json",
+          "path": "postage->rrn"
+      },
+      "PostageType": {
+        "type": "json",
+          "path": "postage->postageType"
+      },
+      "ShippingRegion": {
+        "type": "json",
+          "path": "postage->shippingRegion"
+      }
+    },
+    "ReturnAdress": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "return_address",
+            "fields": [
+              {
+                "PostalCode": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "postal_code",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "City": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "city",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "Country": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "country",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "PostalCode": {
+        "type": "json",
+          "path": "returnAddress->postalCode"
+      },
+      "City": {
+        "type": "json",
+          "path": "returnAddress->city"
+      },
+      "Country": {
+        "type": "json",
+          "path": "returnAddress->country"
+      }
+    },
+    "PrintSettingPage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "print_setting_page",
+            "fields": [
+              {
+                "PrintQuality": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "print_quality",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "PaperSize": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_size",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        { "id": 1, "name": "A4", "value": "A4" },
+                        { "id": 2, "name": "A3", "value": "A3" },
+                        { "id": 3, "name": "A5", "value": "A5" },
+                        { "id": 4, "name": "Letter", "value": "Letter" },
+                        { "id": 5, "name": "Legal", "value": "Legal" }
+                      ]
+                    }
+                  }
+                },
+                "PaperWeight": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_weight",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        { "id": 1, "name": "70", "value": "70" },
+                        { "id": 2, "name": "80", "value": "80" },
+                        { "id": 3, "name": "90", "value": "90" },
+                        { "id": 4, "name": "100", "value": "100" },
+                        { "id": 5, "name": "120", "value": "120" }
+                      ]
+                    }
+                  }
+                },
+                "PaperType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_type",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        { "id": 1, "name": "White", "value": "White" },
+                        { "id": 2, "name": "Recycled", "value": "Recycled" },
+                        { "id": 3, "name": "Premium", "value": "Premium" },
+                        { "id": 4, "name": "Matte", "value": "Matte" }
+                      ]
+                    }
+                  }
+                },
+                "Color": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "Color",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "Orientation": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "orientation",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        { "id": 1, "name": "Landscape", "value": "Landscape" },
+                        { "id": 2, "name": "Portrait", "value": "Portrait" }
+                      ]
+                    }
+                  }
+                },
+                "Duplex": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "duplex",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Page": {
+        "type": "loop"
+      },
+      "PrintQuality": {
+        "type": "json",
+          "path": "printSettings->printQuality"
+      },
+      "PaperSize": {
+        "type": "json",
+          "path": "printSettings->paperSize"
+      },
+      "PaperWeight": {
+        "type": "json",
+          "path": "printSettings->paperWeight"
+      },
+      "PaperType": {
+        "type": "json",
+          "path": "printSettings->paperType"
+      },
+      "Color": {
+        "type": "json",
+          "path": "printSettings->color"
+      },
+      "Orientation": {
+        "type": "json",
+          "path": "printSettings->orientation",
+            "upper": true
+      },
+      "Duplex": {
+        "type": "json",
+          "path": "printSettings->duplex"
+      }
+    }
+
+  },
+
+
+  "FAIGLE_AG": {
+    "DocumentDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "document_details",
+            "fields": [
+              {
+                "DocumentID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "document_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "DocumentID": {
+        "type": "api",
+          "value": "document_id"
+      },
+      "EnvelopeID": {
+        "type": "json",
+          "path": "envelope->envelopeID"
+      }
+    },
+    "DeflectionDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "deflection_details",
+            "fields": [
+              {
+                "Deflection": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "deflection",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Deflection": {
+        "type": "json",
+          "path": "deflectionDetails->deflection"
+      }
+    },
+    "Envelope": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "envelope",
+            "fields": [
+              {
+                "EnvelopeType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_type",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeWindow": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_window",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeItemNumber": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_item_number",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "InsertAdditionalDocuments": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "insert_additional_documents",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "AdditionalInsertsName": {
+                  "is_optional": true,
+                  "show_when": { "field": "InsertAdditionalDocuments", "value": true },
+                  "templateOptions": {
+                    "label": "additional_inserts_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "EnvelopeType": {
+        "type": "json",
+          "path": "envelope->envelopeType"
+      },
+      "EnvelopeWindow": {
+        "type": "json",
+          "path": "envelope->envelopeWindow"
+      },
+      "EnvelopeItemNumber": {
+        "type": "json",
+          "path": "envelope->envelopeItemNumber"
+      },
+      "InsertAdditionalDocuments": {
+        "type": "json",
+          "path": "envelope->insertAdditionalDocuments"
+      },
+      "AdditionalInsertsName": {
+        "type": "json",
+          "path": "envelope->additionalInsertsName"
+      }
+    },
+    "Postage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "postage",
+            "fields": [
+              {
+                "RRN": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "rrn",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "PostageType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "postage_type",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "ShippingRegion": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "shipping_region",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "RRN": {
+        "type": "json",
+          "path": "postage->rrn"
+      },
+      "PostageType": {
+        "type": "json",
+          "path": "postage->postageType"
+      },
+      "ShippingRegion": {
+        "type": "json",
+          "path": "postage->shippingRegion"
+      }
+    },
+    "ReturnAdress": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "return_address",
+            "fields": [
+              {
+                "PostalCode": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "postal_code",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "City": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "city",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "Country": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "country",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "PostalCode": {
+        "type": "json",
+          "path": "returnAddress->postalCode"
+      },
+      "City": {
+        "type": "json",
+          "path": "returnAddress->city"
+      },
+      "Country": {
+        "type": "json",
+          "path": "returnAddress->country"
+      }
+    },
+    "PrintSettingPage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "print_setting_page",
+            "fields": [
+              {
+                "PrintQuality": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "print_quality",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "PaperSize": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_size",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "PaperWeight": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_weight",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "PaperType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_type",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "Color": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "color",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "Orientation": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "orientation",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "Duplex": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "duplex",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Page": {
+        "type": "loop"
+      },
+      "PrintQuality": {
+        "type": "json",
+          "path": "printSettings->printQuality"
+      },
+      "PaperSize": {
+        "type": "json",
+          "path": "printSettings->paperSize"
+      },
+      "PaperWeight": {
+        "type": "json",
+          "path": "printSettings->paperWeight"
+      },
+      "PaperType": {
+        "type": "json",
+          "path": "printSettings->paperType"
+      },
+      "Color": {
+        "type": "json",
+          "path": "printSettings->color"
+      },
+      "Orientation": {
+        "type": "json",
+          "path": "printSettings->orientation",
+            "upper": true
+      },
+      "Duplex": {
+        "type": "json",
+          "path": "printSettings->duplex"
+      }
+    },
+    "JobInfo": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "job_info",
+            "fields": [
+              {
+                "JobID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "job_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "NetcomID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "netcom_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "CompanyName": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "company_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "FileName": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "file_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "PaperCount": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "paper_count",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "JobID": {
+        "type": "const",
+          "value": ""
+      },
+      "NetcomID": {
+        "type": "json",
+          "path": "jobInfo->netcomID"
+      },
+      "CompanyName": {
+        "type": "json",
+          "path": "jobInfo->companyName"
+      },
+      "FileName": {
+        "type": "json",
+          "path": "jobInfo->fileName"
+      },
+      "PaperCount": {
+        "type": "json",
+          "path": "jobInfo->numberOfPages"
+      }
+    }
+  },
+  "FAIGLE_AG_UETLIHOF": {
+    "DocumentDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "document_details",
+            "fields": [
+              {
+                "DocumentID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "document_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "DocumentID": {
+        "type": "api",
+          "value": "document_id"
+      },
+      "EnvelopeID": {
+        "type": "json",
+          "path": "envelope->envelopeID"
+      }
+    },
+    "DeflectionDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "deflection_details",
+            "fields": [
+              {
+                "Deflection": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "deflection",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "DeflectionName1": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_name_1",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionName2": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_name_2",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionStreet": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_street",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionStreetNumber": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_street_number",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "DeflectionPostalCode": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_postal_code",
+                    "input": "number",
+                    "validation": {
+                      "required": false,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "DeflectionCity": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_city",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionCountry": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_country",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Deflection": {
+        "type": "json",
+          "path": "deflectionDetails->deflection",
+            "required": true,
+              "datatype": "boolean"
+      },
+      "DeflectionName1": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionName1",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "string",
+          "skip_empty": true
+      },
+      "DeflectionName2": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionName2",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "string",
+          "skip_empty": true
+      },
+      "DeflectionStreet": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionStreet",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "string",
+          "skip_empty": true
+      },
+      "DeflectionStreetNumber": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionStreetNumber",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "numeric",
+          "skip_empty": true
+      },
+      "DeflectionPostalCode": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionPostalCode",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "numeric",
+          "skip_empty": true
+      },
+      "DeflectionCity": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionCity",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "alphanumeric",
+          "skip_empty": true
+      },
+      "DeflectionCountry": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionCountry",
+            "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        },
+        "datatype": "alphanumeric",
+          "skip_empty": true
+      }
+    },
+    "Envelope": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "envelope",
+            "fields": [
+              {
+                "EnvelopeType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_type",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "c5",
+                          "value": "C5"
+                        },
+                        {
+                          "id": 2,
+                          "name": "c4",
+                          "value": "C4"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "EnvelopeItemNumber": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_item_number",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeWindow": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_window",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "envelope_window_left",
+                          "value": "Left"
+                        },
+                        {
+                          "id": 2,
+                          "name": "envelope_window_right",
+                          "value": "Right"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "InsertAdditionalDocuments": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "insert_additional_documents",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "AdditionalInsertsName": {
+                  "is_optional": true,
+                  "show_when": { "field": "InsertAdditionalDocuments", "value": true },
+                  "templateOptions": {
+                    "label": "additional_inserts_name",
+                    "input": "text",
+                    "validation": {
+                      "required": false,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "EnvelopeType": {
+        "type": "json",
+          "path": "envelope->envelopeType",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "C5",
+                  "C4"
+                ]
+      },
+      "EnvelopeItemNumber": {
+        "type": "json",
+          "path": "envelope->envelopeItemNumber",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "EnvelopeWindow": {
+        "type": "json",
+          "path": "envelope->envelopeWindow",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "Left",
+                  "Right"
+                ]
+      },
+      "InsertAdditionalDocuments": {
+        "type": "json",
+          "path": "envelope->insertAdditionalDocuments",
+            "required": true,
+              "datatype": "boolean"
+      },
+      "AdditionalInsertsName": {
+        "type": "json",
+          "path": "envelope->additionalInsertsName",
+            "required": false,
+              "datatype": "alphanumeric"
+      }
+    },
+    "Postage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "postage",
+            "fields": [
+              {
+                "RRN": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "rrn",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "PostageType": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "postage_type",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "postage_type_a",
+                          "value": "A"
+
+                        },
+                        {
+                          "id": 2,
+                          "name": "postage_type_b1",
+                          "value": "B1"
+                        },
+                        {
+                          "id": 3,
+                          "name": "postage_type_b2",
+                          "value": "B2"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "ShippingRegion": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "shipping_region",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "shipping_region_1",
+                          "value": "1"
+                        },
+                        {
+                          "id": 2,
+                          "name": "shipping_region_2",
+                          "value": "2"
+                        },
+                        {
+                          "id": 3,
+                          "name": "shipping_region_3",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "RRN": {
+        "type": "json",
+          "path": "postage->rrn",
+            "required": true,
+              "datatype": "numeric"
+      },
+      "PostageType": {
+        "type": "json",
+          "path": "postage->postageType",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "A",
+                  "B1",
+                  "B2"
+                ]
+      },
+      "ShippingRegion": {
+        "type": "json",
+          "path": "postage->shippingRegion",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "1",
+                  "2",
+                  "3"
+                ]
+      }
+    }
+  },
+  "DMH_TEMPLATE": {
+    "DocumentDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "document_details",
+            "fields": [
+              {
+                "DocumentID": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "document_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "envelope_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "DocumentID": {
+        "type": "api",
+          "value": "document_id",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "EnvelopeID": {
+        "type": "json",
+          "path": "envelope->envelopeID"
+      }
+    },
+    "DeflectionDetails": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "deflection_details",
+            "fields": [
+              {
+                "Deflection": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "deflection",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "DeflectionName1": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_name_1",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionName2": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_name_2",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionStreet": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_street",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionStreetNumber": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_street_number",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "DeflectionPostalCode": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_postal_code",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "DeflectionCity": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_city",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "DeflectionCountry": {
+                  "is_optional": true,
+                  "show_when": { "field": "Deflection", "value": true },
+                  "templateOptions": {
+                    "label": "deflection_country",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Deflection": {
+        "type": "json",
+          "path": "deflectionDetails->deflection",
+            "required": true,
+              "datatype": "boolean"
+      },
+      "DeflectionName1": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionName1",
+            "datatype": "string",
+              "skip_empty": true,
+                "required_if": {
+          "path": "deflectionDetails->deflection",
+            "value": true
+        }
+      },
+      "DeflectionName2": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionName2",
+            "datatype": "string",
+              "skip_empty": true,
+                "required_if": {
+          "field": "deflectionDetails->deflection",
+            "value": true
+        }
+      },
+      "DeflectionStreet": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionStreet",
+            "datatype": "string",
+              "skip_empty": true,
+                "required_if": {
+          "field": "deflectionDetails->deflection",
+            "value": true
+        }
+      },
+      "DeflectionStreetNumber": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionStreetNumber",
+            "datatype": "numeric",
+              "skip_empty": true,
+                "required_if": {
+          "field": "deflectionDetails->deflection",
+            "value": true
+        }
+      },
+      "DeflectionPostalCode": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionPostalCode",
+            "datatype": "numeric",
+              "skip_empty": true,
+                "required_if": {
+          "field": "deflectionDetails->deflection",
+            "value": true
+        }
+      },
+      "DeflectionCity": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionCity",
+            "datatype": "alphanumeric",
+              "skip_empty": true,
+                "required_if": {
+          "field": "deflectionDetails->deflection",
+            "value": true
+        }
+      },
+      "DeflectionCountry": {
+        "type": "json",
+          "path": "deflectionDetails->deflectionCountry",
+            "datatype": "alphanumeric",
+              "skip_empty": true,
+                "required_if": {
+          "field": "deflectionDetails->deflection",
+            "value": true
+        }
+      }
+    },
+    "Envelope": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "envelope",
+            "fields": [
+              {
+                "EnvelopeType": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "envelope_type",
+                    "input": "radio",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "EnvelopeItemNumber": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "envelope_item_number",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "EnvelopeWindow": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "envelope_window",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "envelope_window_left",
+                          "value": "Left"
+                        },
+                        {
+                          "id": 2,
+                          "name": "envelope_window_right",
+                          "value": "Right"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "InsertAdditionalDocuments": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "insert_additional_documents",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "AdditionalInsertsName": {
+                  "is_optional": true,
+                  "show_when": { "field": "InsertAdditionalDocuments", "value": true },
+                  "templateOptions": {
+                    "label": "additional_inserts_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "EnvelopeType": {
+        "type": "json",
+          "path": "envelope->envelopeType",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "EnvelopeItemNumber": {
+        "type": "json",
+          "path": "envelope->envelopeItemNumber",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "EnvelopeWindow": {
+        "type": "json",
+          "path": "envelope->envelopeWindow",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "Left",
+                  "Right"
+                ]
+      },
+      "InsertAdditionalDocuments": {
+        "type": "json",
+          "path": "envelope->insertAdditionalDocuments",
+            "required": true,
+              "datatype": "boolean"
+      },
+      "AdditionalInsertsName": {
+        "type": "json",
+          "path": "envelope->additionalInsertsName",
+            "datatype": "alphanumeric",
+              "skip_empty": true,
+                "required_if": {
+          "field": "envelope->insertAdditionalDocuments",
+            "value": true
+        }
+      }
+    },
+    "Postage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "postage",
+            "fields": [
+              {
+                "RRN": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "rrn",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "PostageType": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "postage_type",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "postage_type_01",
+                          "value": "01"
+                        },
+                        {
+                          "id": 2,
+                          "name": "postage_type_02",
+                          "value": "02"
+                        },
+                        {
+                          "id": 3,
+                          "name": "postage_type_04",
+                          "value": "04"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "ShippingRegion": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "shipping_region",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "shipping_region_1",
+                          "value": "1"
+                        },
+                        {
+                          "id": 2,
+                          "name": "shipping_region_2",
+                          "value": "2"
+                        },
+                        {
+                          "id": 3,
+                          "name": "shipping_region_3",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "RRN": {
+        "type": "json",
+          "path": "postage->rrn",
+            "required": true,
+              "datatype": "numeric"
+      },
+      "PostageType": {
+        "type": "json",
+          "path": "postage->postageType",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "01",
+                  "02",
+                  "04"
+                ]
+      },
+      "ShippingRegion": {
+        "type": "json",
+          "path": "postage->shippingRegion",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "1",
+                  "2",
+                  "3"
+                ]
+      }
+    },
+    "ReturnAdress": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "return_address",
+            "fields": [
+              {
+                "ReturnCode": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "return_code",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "return_code_3",
+                          "value": "3"
+                        },
+                        {
+                          "id": 2,
+                          "name": "return_code_0",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "PostalCode": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "postal_code",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "City": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "city",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "Country": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "country",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "ReturnCode": {
+        "type": "json",
+          "path": "returnAddress->returnCode",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "3",
+                  "0"
+                ]
+      },
+      "PostalCode": {
+        "type": "json",
+          "path": "returnAddress->postalCode",
+            "required": true,
+              "datatype": "numeric"
+      },
+      "City": {
+        "type": "json",
+          "path": "returnAddress->city",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "Country": {
+        "type": "json",
+          "path": "returnAddress->country",
+            "required": true,
+              "datatype": "alphanumeric"
+      }
+    },
+    "PrintSettingPage": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "print_setting_page",
+            "fields": [
+              {
+                "Page": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "page",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "PrintQuality": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "print_quality",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                },
+                "PaperSize": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "paper_size",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "paper_size_a4",
+                          "value": "A4"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "PaperWeight": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "paper_weight",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "paper_weight_80",
+                          "value": "80"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "PaperType": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "paper_type",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "paper_type_white",
+                          "value": "White"
+                        },
+                        {
+                          "id": 2,
+                          "name": "paper_type_qr1u",
+                          "value": "QR1U"
+                        },
+                        {
+                          "id": 3,
+                          "name": "paper_type_qr2",
+                          "value": "QR2"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "Color": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "color",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": true
+                    }
+                  }
+                },
+                "Orientation": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "orientation",
+                    "input": "select",
+                    "validation": {
+                      "required": true,
+                      "allowed": [
+                        {
+                          "id": 1,
+                          "name": "orientation_portrait",
+                          "value": "Portrait"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "Duplex": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "duplex",
+                    "input": "checkbox",
+                    "validation": {
+                      "required": false
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "Page": {
+        "type": "loop",
+          "required": true,
+            "datatype": "numeric"
+      },
+      "PrintQuality": {
+        "type": "json",
+          "path": "printSettings->printQuality",
+            "required": true,
+              "datatype": "numeric"
+      },
+      "PaperSize": {
+        "type": "json",
+          "path": "printSettings->paperSize",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "A4"
+                ]
+      },
+      "PaperWeight": {
+        "type": "json",
+          "path": "printSettings->paperWeight",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "80"
+                ]
+      },
+      "PaperType": {
+        "type": "json",
+          "path": "printSettings->paperType",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "White",
+                  "QR1U",
+                  "QR2"
+                ]
+      },
+      "Color": {
+        "type": "json",
+          "path": "printSettings->color",
+            "required": true,
+              "datatype": "boolean"
+      },
+      "Orientation": {
+        "type": "json",
+          "path": "printSettings->orientation",
+            "required": true,
+              "datatype": "enum",
+                "allowed": [
+                  "Portrait"
+                ]
+      },
+      "Duplex": {
+        "type": "json",
+          "path": "printSettings->duplex"
+      }
+    },
+    "JobInfo": {
+      "ui_data": {
+        "is_optional": true,
+          "ui_title": "job_info",
+            "fields": [
+              {
+                "JobID": {
+                  "is_optional": true,
+                  "templateOptions": {
+                    "label": "job_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "NetcomID": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "netcom_id",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "CompanyName": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "company_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "FileName": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "file_name",
+                    "input": "text",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[A-Za-z]+$"
+                    }
+                  }
+                },
+                "PaperCount": {
+                  "is_optional": false,
+                  "templateOptions": {
+                    "label": "paper_count",
+                    "input": "number",
+                    "validation": {
+                      "required": true,
+                      "input_regex": "^[1-9][0-9]*$"
+                    }
+                  }
+                }
+              }
+            ]
+      },
+      "JobID": {
+        "type": "json",
+          "path": "jobInfo->jobID"
+      },
+      "NetcomID": {
+        "type": "json",
+          "path": "jobInfo->netcomID",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "CompanyName": {
+        "type": "json",
+          "path": "jobInfo->companyName",
+            "required": true,
+              "datatype": "alphanumeric"
+      },
+      "FileName": {
+        "type": "json",
+          "path": "jobInfo->fileName",
+            "required": true,
+              "datatype": "string"
+      },
+      "PaperCount": {
+        "type": "json",
+          "path": "jobInfo->numberOfPages",
+            "required": true,
+              "datatype": "numeric"
+      }
+    }
+  }
+}

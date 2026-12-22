@@ -1,0 +1,74 @@
+/* Inter, bundled with the library (no Google Fonts call), so every host and the dev preview
+ * render the same font. Same weights the admin loads (300–700); "font-black" (900) therefore
+ * renders as 700, exactly as in the admin. The design system itself uses 700 at most. */
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/*
+ * OctoSuite design system — global CSS.
+ * Imported once from src/index.css (right after Tailwind) so it joins Tailwind's cascade layers.
+ */
+
+/* Fallback brand colours for when no ThemeProvider has run yet (tests, Storybook-style previews).
+ * ThemeProvider writes inline styles on <html>, which always win over these. */
+@layer base {
+  :root {
+    --color-primary: #474d22;
+    --color-secondary: #fcfceb;
+  }
+  .dark {
+    --color-primary: #717c26;
+    --color-secondary: #0a0a0a;
+  }
+}
+
+@keyframes ds-progress-indeterminate {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+.ds-progress-indeterminate {
+  animation: ds-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes ds-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ds-fade-down {
+  animation: ds-fade-down 0.18s ease-out;
+}
+
+@keyframes ds-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.ds-pop {
+  animation: ds-pop 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress-indeterminate,
+  .ds-fade-down,
+  .ds-pop {
+    animation: none;
+  }
+}
