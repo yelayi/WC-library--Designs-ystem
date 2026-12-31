@@ -14,6 +14,17 @@ interface FooterActionsProps {
   submitForm: () => void;
   isEditEbillDisabled?: boolean;
   isAdmin?: boolean;
+  /**
+   * Search & Switch preview of another biller: shows "Read-Only View" with
+   * Back and "Set as Active Biller" instead of the form buttons.
+   */
+  preview?: {
+    onBack: () => void;
+    /** Leave out to only view the biller (no switch). */
+    onActivate?: () => void;
+    /** Disables the buttons while the switch runs. */
+    busy?: boolean;
+  };
 }
 
 export const FooterActions: React.FC<FooterActionsProps> = ({
@@ -26,8 +37,38 @@ export const FooterActions: React.FC<FooterActionsProps> = ({
   submitForm,
   isEditEbillDisabled = false,
   // isAdmin,
+  preview,
 }) => {
   const { t } = useTranslation();
+
+  if (preview) {
+    return (
+      <div className="px-6 lg:px-10 py-5 border-t border-gray-100 dark:border-brand-border-dark flex flex-wrap items-center justify-between gap-3 bg-gray-50/60 dark:bg-brand-hover-dark">
+        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+          {t("read_only_view")}
+        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            variant="outline"
+            onClick={preview.onBack}
+            disabled={preview.busy}
+            className="min-w-32"
+          >
+            {t("back")}
+          </Button>
+          {preview.onActivate && (
+            <Button
+              onClick={preview.onActivate}
+              disabled={preview.busy}
+              className="min-w-40"
+            >
+              {t("set_as_active_biller")}
+            </Button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   const getButtonText = (): string => {
     if (loading) return t("saving");

@@ -89,6 +89,21 @@ export type EBillData = {
   sample_file_paths?: SampleFilePaths;
 };
 
+/** A biller found by the Search & Switch dialog (from the host's eBill network search). */
+export interface BillerSearchResult {
+  billerId: string;
+  legalName: string;
+  enterpriseId?: string;
+  city?: string;
+  country?: string;
+  sector?: string;
+  /** Full biller record shown read-only before switching (same shape as the eBill settings API). */
+  details?: BillerApiResponse | Partial<EBillData>;
+}
+
+/** What `onSwitchBiller` may return: the new active settings to show. Nothing means they are reloaded. */
+export type BillerSwitchResult = BillerApiResponse | Partial<EBillData> | void;
+
 export interface EBillConfigurationProps {
   isAdmin?: boolean;
   readOnly?: boolean;
@@ -99,6 +114,23 @@ export interface EBillConfigurationProps {
   onSubmit?: (data: any) => void;
   onFinish?: () => void;
   onDirtyChange?: (isDirty: boolean) => void;
+  /**
+   * Search & Switch: searches the eBill network for a biller to switch to.
+   * Passing it turns the feature on; without it the form works as before.
+   */
+  onSearchBillers?: (
+    query: string,
+  ) => Promise<BillerSearchResult[]> | BillerSearchResult[];
+  /** Makes the chosen biller the active one (called after the user confirms). */
+  onSwitchBiller?: (
+    biller: BillerSearchResult,
+  ) => Promise<BillerSwitchResult> | BillerSwitchResult;
+  /**
+   * Opens the search dialog from outside, e.g. a button in the page header.
+   * Leave unset to show the component's own "Search & Switch" button.
+   */
+  searchOpen?: boolean;
+  onSearchOpenChange?: (open: boolean) => void;
 }
 
 export type EBillStaticField = keyof Pick<

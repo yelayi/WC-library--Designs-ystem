@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "../language/LanguageContext";
-import { Alert, Card, ConfirmDialog, Tabs, cn } from "../design-system";
+import { Search } from "lucide-react";
+import { Alert, Button, Card, ConfirmDialog, Tabs, cn } from "../design-system";
 import { set } from "lodash";
 import { useEBillApi } from "./ebill/hooks/useEBillApi";
 import {
+  BillerSearchResult,
   EBillConfigurationProps,
+  EBillData,
   LangType,
   TabType,
 } from "./ebill/types/ebill.types";
@@ -20,6 +23,9 @@ import { useFinancialInterfaces } from "./ebill/hooks/useFinancialInterfaces";
 import { BillerDetailsSection } from "./ebill/sections/BillerDetailsSection";
 import { BrandingSection } from "./ebill/sections/BrandingSection";
 import { FooterActions } from "./ebill/sections/FooterActions";
+import { BillerSearchDialog } from "./ebill/sections/BillerSearchDialog";
+import { mapBillerResponseToFormData } from "./ebill/utils/ebillPayloadMapper";
+import { useToast } from "./ToastContext";
 import { useAuth } from "../contexts/AuthContext";
 import useUnsavedChanges from "../hooks/useUnsavedChanges";
 import UnsavedChangesModal from "./UnsavedChangesModal";
@@ -35,8 +41,13 @@ export const EBillConfiguration: React.FC<EBillConfigurationProps> = ({
   onFinish,
   mdm_service_id,
   onDirtyChange,
+  onSearchBillers,
+  onSwitchBiller,
+  searchOpen,
+  onSearchOpenChange,
 }) => {
   const { t, language: activeAppLanguage } = useTranslation();
+  const toast = useToast();
 
   const {
     formData,
@@ -87,6 +98,7 @@ export const EBillConfiguration: React.FC<EBillConfigurationProps> = ({
     sectors,
     handleLogoFileChange,
     submitForm,
+    reloadEBillSettings,
   } = useEBillApi({
     entityId,
     mdm_service_id,
@@ -110,9 +122,105 @@ export const EBillConfiguration: React.FC<EBillConfigurationProps> = ({
     onFinish,
   });
 
+  // ─── Search & Switch ──────────────────────────────────────────────────────
+  // A biller found by the search is shown read-only in the form. The form state it
+  // replaced is kept, so Back restores it (unsaved edits included).
+  type FormSnapshot = {
+    formData: EBillData;
+    errors: typeof errors;
+    touchedFields: typeof touchedFields;
+    dirtyFields: typeof dirtyFields;
+    submitAttempted: boolean;
+    activeTab: TabType;
+  };
+  const [previewBiller, setPreviewBiller] = useState<BillerSearchResult | null>(null);
+  const [snapshot, setSnapshot] = useState<FormSnapshot | null>(null);
+  const [showSwitchConfirm, setShowSwitchConfirm] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const [internalSearchOpen, setInternalSearchOpen] = useState(false);
+  const isSearchControlled = searchOpen !== undefined;
+  const isSearchOpen = isSearchControlled ? searchOpen : internalSearchOpen;
+  const setSearchOpen = (open: boolean) => {
+    if (!isSearchControlled) setInternalSearchOpen(open);
+    onSearchOpenChange?.(open);
+  };
+
+  const clearFormFeedback = () => {
+    setErrors({});
+    setTouchedFields({});
+    setDirtyFields({});
+    setSubmitAttempted(false);
+  };
+
+  const toFormData = (biller: BillerSearchResult): EBillData => {
+    const details = (biller.details ?? {}) as Record<string, any>;
+    const mapped = mapBillerResponseToFormData({
+      legalName: biller.legalName,
+      enterpriseId: biller.enterpriseId,
+      sectorIds: biller.sector ? [biller.sector] : undefined,
+      ...details,
+    });
+    return {
+      ...mapped,
+      sector: mapped.sector || details.sector || biller.sector || "",
+      billerId: mapped.billerId ?? biller.billerId,
+    };
+  };
+
+  const showBiller = (biller: BillerSearchResult) => {
+    // Keep the original form only once, even when searching again from a preview.
+    if (!previewBiller) {
+      setSnapshot({ formData, errors, touchedFields, dirtyFields, submitAttempted, activeTab });
+    }
+    setFormData(toFormData(biller));
+    clearFormFeedback();
+    setActiveTab(EBILL_TABS.DETAILS);
+    setPreviewBiller(biller);
+  };
+
+  const leavePreview = () => {
+    if (snapshot) {
+      setFormData(snapshot.formData);
+      setErrors(snapshot.errors);
+      setTouchedFields(snapshot.touchedFields);
+      setDirtyFields(snapshot.dirtyFields);
+      setSubmitAttempted(snapshot.submitAttempted);
+      setActiveTab(snapshot.activeTab);
+    }
+    setSnapshot(null);
+    setPreviewBiller(null);
+  };
+
+  const confirmSwitch = async () => {
+    if (!previewBiller || !onSwitchBiller) return;
+    const biller = previewBiller;
+    setSwitching(true);
+    try {
+      const result = await onSwitchBiller(biller);
+      setShowSwitchConfirm(false);
+      setSnapshot(null);
+      setPreviewBiller(null);
+      if (result && typeof result === "object") {
+        // The host returned the new active settings: show them as the current biller.
+        setFormData(mapBillerResponseToFormData(result, true));
+        clearFormFeedback();
+      } else {
+        await reloadEBillSettings();
+      }
+      toast.success(t("biller_switched_successfully", { name: biller.legalName }));
+    } catch (error) {
+      console.error("Failed to switch biller:", error);
+      toast.error(t("biller_switch_failed"));
+    } finally {
+      setSwitching(false);
+    }
+  };
+
   const isDirty = useMemo(() => {
-    return Object.values(dirtyFields).some(Boolean);
-  }, [dirtyFields]);
+    // While a searched biller is shown, the edits waiting behind it still count.
+    const fields = previewBiller && snapshot ? snapshot.dirtyFields : dirtyFields;
+    return Object.values(fields).some(Boolean);
+  }, [dirtyFields, previewBiller, snapshot]);
 
   useEffect(() => {
     if (onDirtyChange) {
@@ -132,7 +240,8 @@ export const EBillConfiguration: React.FC<EBillConfigurationProps> = ({
     : loginType === "admin"
       ? "admin.companies.outbound.ebill.create"
       : "octosuite.settings.outbound.ebill.create";
-  const isEditEbillDisabled = readOnly || !can(requiredPermission);
+  const isEditEbillDisabled =
+    readOnly || !can(requiredPermission) || Boolean(previewBiller);
 
   const handleSubmitClick = () => {
     if (isEditEbillDisabled) return;
@@ -288,6 +397,16 @@ export const EBillConfiguration: React.FC<EBillConfigurationProps> = ({
   return (
     // Capped and centred so the form stays readable on wide screens (the financial row stays on one line).
     <div className={cn("w-full max-w-[1200px] mx-auto", initialLoading && "skeleton-active")}>
+      {onSearchBillers && !isSearchControlled && (
+        <div className="flex justify-end mb-4">
+          <Button
+            leftIcon={<Search size={15} aria-hidden />}
+            onClick={() => setSearchOpen(true)}
+          >
+            {t("search_and_switch")}
+          </Button>
+        </div>
+      )}
       {isHealth && (
         <Alert tone="danger" className="my-5">
           {t("health_message")}
@@ -348,8 +467,42 @@ export const EBillConfiguration: React.FC<EBillConfigurationProps> = ({
           handleSaveDetailsNext={handleSaveDetailsNext}
           submitForm={handleSubmitClick}
           isEditEbillDisabled={isEditEbillDisabled}
+          preview={
+            previewBiller
+              ? {
+                  onBack: leavePreview,
+                  onActivate: onSwitchBiller
+                    ? () => setShowSwitchConfirm(true)
+                    : undefined,
+                  busy: switching,
+                }
+              : undefined
+          }
         />
       </Card>
+
+      {onSearchBillers && (
+        <BillerSearchDialog
+          open={isSearchOpen}
+          onClose={() => setSearchOpen(false)}
+          onSearch={onSearchBillers}
+          onSelect={showBiller}
+        />
+      )}
+      <ConfirmDialog
+        open={showSwitchConfirm}
+        tone="brand"
+        title={t("switch_active_biller_title")}
+        heading={t("switch_active_biller_title")}
+        description={t("switch_active_biller_message", {
+          name: previewBiller?.legalName ?? "",
+        })}
+        cancelLabel={t("cancel")}
+        confirmLabel={t("yes_switch")}
+        loading={switching}
+        onCancel={() => setShowSwitchConfirm(false)}
+        onConfirm={confirmSwitch}
+      />
 
       <ConfirmDialog
         open={showConfirmModal}

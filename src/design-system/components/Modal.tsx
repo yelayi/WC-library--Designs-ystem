@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { AlertTriangle, Info, Trash2, X } from "lucide-react";
+import { AlertTriangle, HelpCircle, Info, Trash2, X } from "lucide-react";
 import { cn } from "../utils/cn";
 import { radius, tone as toneMap, tw, type } from "../tokens";
 import { Button, IconButton } from "./Button";
@@ -166,8 +166,10 @@ export interface ConfirmDialogProps {
   description?: React.ReactNode;
   confirmLabel?: React.ReactNode;
   cancelLabel?: React.ReactNode;
-  /** `danger` uses a red confirm button. */
-  tone?: "warning" | "danger" | "info";
+  /** `danger` uses a red confirm button; `brand` is for a neutral choice such as switching. */
+  tone?: "warning" | "danger" | "info" | "brand";
+  /** Bold line above the description inside the body (e.g. the question repeated). */
+  heading?: React.ReactNode;
   /** Disables the buttons and shows a spinner on confirm. */
   loading?: boolean;
   icon?: React.ReactNode;
@@ -178,6 +180,7 @@ const confirmIcon = {
   warning: <AlertTriangle size={24} />,
   danger: <Trash2 size={24} />,
   info: <Info size={24} />,
+  brand: <HelpCircle size={24} />,
 };
 
 /** "Are you sure?" dialog with a centred icon, message and two buttons. */
@@ -192,6 +195,7 @@ export function ConfirmDialog({
   tone = "warning",
   loading,
   icon,
+  heading,
   portal,
 }: ConfirmDialogProps) {
   return (
@@ -226,6 +230,11 @@ export function ConfirmDialog({
         >
           {icon ?? confirmIcon[tone]}
         </span>
+        {heading && (
+          <p className="mb-3 text-base font-bold text-brand-text dark:text-white">
+            {heading}
+          </p>
+        )}
         {description && (
           <p className={cn(type.bodySmall, "max-w-sm leading-relaxed")}>
             {description}

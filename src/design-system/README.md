@@ -203,6 +203,7 @@ when you work on it:
 | `<Radio.Group>` + `<Radio onClick>`     | `<RadioGroup value onChange={v => …} options={…} />`                  |
 | `<Modal isOpen onClose maxWidth>`       | `<Modal open onClose size="md \| lg \| xl" footer={…}>`               |
 | hand-built confirm modal                | `<ConfirmDialog open tone="warning" onConfirm onCancel />`            |
+| "switch to X?" question with a bold line | `<ConfirmDialog tone="brand" heading="Switch?" description="…" />` |
 | `<Button>` (default `type="submit"`)    | `<Button>` defaults to `type="button"`; pass `type="submit"` in forms |
 | `<Table><Thead>…` hand-built paging     | `<DataTable>` or the primitives + `<Pagination>`                      |
 | hand-built tab bars                     | `<Tabs variant="enclosed \| underline \| segmented \| pill">`         |
@@ -222,6 +223,8 @@ when you work on it:
 **Reference migration:** the eBill configuration (`components/EBillConfiguration.tsx` and
 `components/ebill/**`) uses `Card`, `Tabs`, `Alert`, `FormSection`, `Input`, `Select`, `Switch`,
 `FileUpload`, `FileItem`, `IconButton`, `Modal` and `ConfirmDialog`, with its API layer unchanged.
+
+Search & Switch (opt-in): pass `onSearchBillers` (and `onSwitchBiller` to allow switching) to `EBillConfiguration`. A found biller is shown read-only with Back / Set as Active Biller; Back restores the form as it was. `searchOpen` + `onSearchOpenChange` let a page-header button open the search; without them the component shows its own button. Without these props the form behaves exactly as before.
 
 ## Adding a component
 

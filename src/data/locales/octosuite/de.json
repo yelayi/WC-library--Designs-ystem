@@ -2282,5 +2282,18 @@
   "confirm_delete_group_desc": "Möchten Sie \"{name}\" wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
   "group_created_successfully": "Gruppe erfolgreich erstellt!",
   "group_updated_successfully": "Gruppe erfolgreich aktualisiert!",
-  "group_deleted_successfully": "Gruppe erfolgreich gelöscht!"
+  "group_deleted_successfully": "Gruppe erfolgreich gelöscht!",
+  "search_and_switch": "Suchen & wechseln",
+  "biller_search_query_required": "Geben Sie einen Firmennamen oder eine Biller-ID ein.",
+  "biller_search_failed": "Die Suche ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+  "biller_search_results": "Suchergebnisse",
+  "billers_found": "{count} Rechnungssteller gefunden",
+  "no_biller_found": "Kein passender Rechnungssteller im eBill-Netzwerk gefunden.",
+  "read_only_view": "Nur-Lese-Ansicht",
+  "set_as_active_biller": "Als aktiven Rechnungssteller festlegen",
+  "switch_active_biller_title": "Aktiven Rechnungssteller wechseln?",
+  "switch_active_biller_message": "Möchten Sie wirklich zu „{name}“ wechseln? Ihr bisheriger Rechnungssteller wird pausiert und das eBill-Routing läuft mit dem neuen Rechnungssteller weiter.",
+  "yes_switch": "Ja, wechseln",
+  "biller_switched_successfully": "Aktiver Rechnungssteller gewechselt zu {name}.",
+  "biller_switch_failed": "Der Rechnungssteller konnte nicht gewechselt werden. Bitte versuchen Sie es erneut."
 }

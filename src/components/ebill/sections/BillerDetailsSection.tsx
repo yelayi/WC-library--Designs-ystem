@@ -160,10 +160,17 @@ export const BillerDetailsSection: React.FC<BillerDetailsSectionProps> = ({
           disabled={fieldDisabled}
           error={fieldError("sector")}
           placeholder={t("select_sector")}
-          options={sectors.map((sector) => ({
-            value: sector.id,
-            label: sector.localizedData?.[apiLanguage]?.name || sector.id,
-          }))}
+          options={[
+            ...sectors.map((sector) => ({
+              value: sector.id,
+              label: sector.localizedData?.[apiLanguage]?.name || sector.id,
+            })),
+            // Keep a value the sector list does not hold (e.g. a biller from Search & Switch) visible.
+            ...(formData.sector &&
+            !sectors.some((sector) => sector.id === formData.sector)
+              ? [{ value: formData.sector, label: formData.sector }]
+              : []),
+          ]}
         />
         <Select
           label={t("direct_debit_support")}
